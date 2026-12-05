@@ -28,7 +28,6 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
     
-    /* Центрируем контент по вертикали и горизонтали */
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 2vh; text-align: center;
     padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
@@ -37,7 +36,6 @@
     position: relative;
   }
 
-  /* Затемнение по краям, чтобы текст в центре читался лучше */
   body::before {
     content: ""; position: fixed; inset: 0;
     background: radial-gradient(circle, transparent 40%, rgba(10, 18, 13, 0.6) 100%);
@@ -143,6 +141,11 @@
   <p class="done" id="done" hidden>Вахта окончена 🎉</p>
 </div>
 
+<!-- Аудио элемент -->
+<audio id="bg-music" loop>
+  <source src="https://github.com/pro7792-rgb/vahta/raw/main/sektor-gaza-demobilizacija.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 const END = Date.parse('2026-12-16T08:00:00+05:00');
 const $ = id => document.getElementById(id);
@@ -172,6 +175,28 @@ function render(){
 }
 render(); setInterval(tick,250);
 document.addEventListener('visibilitychange', tick);
+
+// Логика включения музыки при первом касании
+const music = $('bg-music');
+music.volume = 0.5; // Громкость (0.0 - 1.0)
+
+function playMusic() {
+  music.play().then(() => {
+    // Если музыка пошла, убираем слушатель, чтобы не срабатывало постоянно
+    document.removeEventListener('click', playMusic);
+    document.removeEventListener('touchstart', playMusic);
+  }).catch(e => {
+    console.log("Автовоспроизведение заблокировано. Ждем касания.");
+  });
+}
+
+// Пытаемся включить сразу (если браузер разрешит)
+playMusic();
+
+// Если браузер заблокировал, включаем при первом тапе по экрану
+document.addEventListener('click', playMusic);
+document.addEventListener('touchstart', playMusic);
+
 </script>
 </body>
 </html>

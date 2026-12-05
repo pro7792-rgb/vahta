@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Вахта">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0a10'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%233ddc84' stroke-width='26'/%3E%3Cpath d='M256 150V256L330 300' fill='none' stroke='%23f6f2f7' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='16' fill='%23ff5d8f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0a10'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%233ddc84' stroke-width='26'/%3E%3Cpath d='M256 150V256L330 300' fill='none' stroke='%23f6f2f7' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='16' fill='%23ff5d8f'/%3E%3C/svg%3E">
+<title>До конца вахты</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;background:#0b0a10}
+body{min-height:100vh;min-height:100dvh;color:#f6f2f7;font-family:-apple-system,system-ui,sans-serif;
+ background:radial-gradient(120% 60% at 50% 0,#1b2a4a 0,#0b0a10 70%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;text-align:center;
+ padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
+ -webkit-user-select:none;user-select:none}
+h1{font-size:20px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:380px}
+.cell{grid-column:span 2;background:#ffffff0f;border:1px solid #ffffff14;border-radius:16px;padding:12px 2px}
+.cell.big{grid-column:span 3}
+.num{display:block;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.lbl{display:block;font-size:12px;color:#b9aebd}
+.since{font-size:13px;color:#b9aebd}
+.done{font-size:22px;font-weight:700;color:#3ddc84}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>До конца вахты</h1>
+<div class="grid" role="timer">
+  <div class="cell big"><span class="num" id="d">0</span><span class="lbl" id="dl">дней</span></div>
+  <div class="cell"><span class="num" id="h">00</span><span class="lbl" id="hl">часов</span></div>
+  <div class="cell"><span class="num" id="m">00</span><span class="lbl" id="ml">минут</span></div>
+  <div class="cell"><span class="num" id="s">00</span><span class="lbl" id="sl">секунд</span></div>
+</div>
+<p class="since" id="since"></p>
+<p class="done" id="done" hidden>Вахта окончена 🎉</p>
+
+<script>
+const END = Date.parse('2026-12-16T08:00:00+05:00');
+const $ = id => document.getElementById(id);
+const plural = (n,a,b,c)=>{const t=n%100,o=n%10;return t>10&&t<20?c:o===1?a:o>1&&o<5?b:c};
+
+function tick(){
+  const left = END - Date.now();
+  if(left<=0){
+    $('d').textContent=0; $('dl').textContent='дней';
+    $('h').textContent='00'; $('hl').textContent='часов';
+    $('m').textContent='00'; $('ml').textContent='минут';
+    $('s').textContent='00'; $('sl').textContent='секунд';
+    $('done').hidden=false; return;
+  }
+  let r=Math.floor(left/1000);
+  const d=Math.floor(r/86400); r%=86400;
+  const h=Math.floor(r/3600), m=Math.floor(r%3600/60), s=r%60;
+  $('d').textContent=d; $('dl').textContent=plural(d,'день','дня','дней');
+  $('h').textContent=String(h).padStart(2,'0'); $('hl').textContent=plural(h,'час','часа','часов');
+  $('m').textContent=String(m).padStart(2,'0'); $('ml').textContent=plural(m,'минута','минуты','минут');
+  $('s').textContent=String(s).padStart(2,'0'); $('sl').textContent=plural(s,'секунда','секунды','секунд');
+}
+function render(){
+  $('since').textContent='Конец: '+new Date(END).toLocaleString('ru-RU',
+    {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  tick();
+}
+render(); setInterval(tick,250);
+document.addEventListener('visibilitychange', tick);
+</script>
+</body>
+</html>

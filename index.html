@@ -7,39 +7,130 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Вахта">
-<meta name="theme-color" content="#0b0a10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0a10'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%233ddc84' stroke-width='26'/%3E%3Cpath d='M256 150V256L330 300' fill='none' stroke='%23f6f2f7' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='16' fill='%23ff5d8f'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0a10'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%233ddc84' stroke-width='26'/%3E%3Cpath d='M256 150V256L330 300' fill='none' stroke='%23f6f2f7' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='16' fill='%23ff5d8f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a120d">
 <title>До конца вахты</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{color-scheme:dark;background:#0b0a10}
-body{min-height:100vh;min-height:100dvh;color:#f6f2f7;font-family:-apple-system,system-ui,sans-serif;
- background:radial-gradient(120% 60% at 50% 0,#1b2a4a 0,#0b0a10 70%);
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;text-align:center;
- padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
- -webkit-user-select:none;user-select:none}
-h1{font-size:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:380px}
-.cell{grid-column:span 2;background:#ffffff0f;border:1px solid #ffffff14;border-radius:16px;padding:12px 2px}
-.cell.big{grid-column:span 3}
-.num{display:block;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
-.lbl{display:block;font-size:12px;color:#b9aebd}
-.since{font-size:13px;color:#b9aebd}
-.done{font-size:22px;font-weight:700;color:#3ddc84}
-[hidden]{display:none!important}
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --gold: #e0c068;
+    --gold-glow: rgba(224, 192, 104, 0.3);
+  }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Прямая ссылка на вашу картинку из репозитория */
+    background-image: url('https://github.com/pro7792-rgb/vahta/blob/main/72FF6DD7-7B2A-487C-8A41-3FF6FEEC8083.png?raw=true');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #0a120d;
+    
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3vh; text-align: center;
+    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
+    -webkit-user-select: none; user-select: none;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Затемнение фона */
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: rgba(5, 10, 7, 0.6); 
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 3vh;
+    width: 100%;
+  }
+  
+  h1 {
+    font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    display: flex; align-items: center; gap: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  h1::before, h1::after {
+    content: ""; height: 1px; width: 30px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    width: 100%; max-width: 360px;
+  }
+  
+  .cell {
+    background: linear-gradient(180deg, rgba(107, 142, 90, 0.2) 0%, rgba(10, 20, 15, 0.7) 100%);
+    border: 1px solid rgba(107, 142, 90, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 16px 8px;
+    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .cell.days {
+    grid-column: span 3;
+    padding: 20px 8px;
+    background: linear-gradient(180deg, rgba(107, 142, 90, 0.3) 0%, rgba(10, 20, 15, 0.8) 100%);
+  }
+  .cell.days .num { font-size: 56px; }
+  
+  .num {
+    font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #d0e0c0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+    margin-bottom: 6px;
+  }
+  .lbl {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    color: rgba(200, 220, 200, 0.8);
+  }
+
+  .since {
+    font-size: 12px; color: rgba(255, 255, 255, 0.7); letter-spacing: 0.5px;
+    background: rgba(0, 0, 0, 0.6); padding: 8px 16px; border-radius: 20px;
+    border: 1px solid rgba(107, 142, 90, 0.4);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  
+  .done {
+    font-size: 22px; font-weight: 700; color: var(--gold);
+    text-shadow: 0 0 20px var(--gold-glow), 0 2px 4px #000;
+    animation: pulse 2s infinite;
+    background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 12px;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+  }
+
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<h1>До конца вахты</h1>
-<div class="grid" role="timer">
-  <div class="cell big"><span class="num" id="d">0</span><span class="lbl" id="dl">дней</span></div>
-  <div class="cell"><span class="num" id="h">00</span><span class="lbl" id="hl">часов</span></div>
-  <div class="cell"><span class="num" id="m">00</span><span class="lbl" id="ml">минут</span></div>
-  <div class="cell"><span class="num" id="s">00</span><span class="lbl" id="sl">секунд</span></div>
+
+<div class="content">
+  <h1>До конца вахты</h1>
+  <div class="grid" role="timer">
+    <div class="cell days"><span class="num" id="d">0</span><span class="lbl" id="dl">дней</span></div>
+    <div class="cell"><span class="num" id="h">00</span><span class="lbl" id="hl">часов</span></div>
+    <div class="cell"><span class="num" id="m">00</span><span class="lbl" id="ml">минут</span></div>
+    <div class="cell"><span class="num" id="s">00</span><span class="lbl" id="sl">секунд</span></div>
+  </div>
+  <p class="since" id="since"></p>
+  <p class="done" id="done" hidden>Вахта окончена 🎉</p>
 </div>
-<p class="since" id="since"></p>
-<p class="done" id="done" hidden>Вахта окончена 🎉</p>
 
 <script>
 const END = Date.parse('2026-12-16T08:00:00+05:00');
@@ -65,7 +156,7 @@ function tick(){
 }
 function render(){
   $('since').textContent='Конец: '+new Date(END).toLocaleString('ru-RU',
-    {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   tick();
 }
 render(); setInterval(tick,250);
